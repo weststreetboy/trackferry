@@ -36,7 +36,7 @@ import './settings.css';
 
 // 设置分成几组，侧栏和正文一一对应。卡片默认收起，只露一行要点。
 const groups = [
-  ['曲库', [['feiniu', '飞牛音乐'], ['navidrome', 'Navidrome'], ['jellyfin', 'Jellyfin'], ['emby', 'Emby'], ['folder', '音乐文件夹'], ['order', '来源顺序'], ['lists', '收藏和歌单']]],
+  ['曲库', [['feiniu', '飞牛音乐'], ['navidrome', 'Navidrome'], ['jellyfin', 'Jellyfin'], ['emby', 'Emby'], ['plex', 'Plex'], ['folder', '音乐文件夹'], ['order', '来源顺序'], ['lists', '收藏和歌单']]],
   ['播放', [['quality', '音质']]],
   ['小爱音箱', [['xiaomi', '小米账号'], ['address', '取歌地址'], ['listen', '听歌识别'], ['playing', '连续播放']]],
   ['找歌', [['sources', '在线音源'], ['servers', 'Subsonic 服务器'], ['acquire', '转存'], ['comments', '歌曲热评']]],
@@ -45,7 +45,7 @@ const groups = [
 ] as const;
 const parts = groups.flatMap(([, ps]) => [...ps] as (readonly [string, string])[]) as unknown as readonly (typeof groups[number][1][number])[];
 type Part = (typeof parts)[number][0];
-const libKeys = ['feiniu', 'navidrome', 'jellyfin', 'emby', 'folder'] as const;
+const libKeys = ['feiniu', 'navidrome', 'jellyfin', 'emby', 'plex', 'folder'] as const;
 type LibSource = (typeof libKeys)[number];
 type LibKey = LibSource | 'order';
 
@@ -89,6 +89,7 @@ export function Account({ account, build, startScanning, onChanged, onLogout }: 
   const navidromeLight = useCallback((l: Light) => { setLights((x) => ({ ...x, navidrome: l === 'off' ? undefined : l })); setLibs((x) => ({ ...x, navidrome: l })); }, []);
   const jellyfinLight = useCallback((l: Light) => { setLights((x) => ({ ...x, jellyfin: l === 'off' ? undefined : l })); setLibs((x) => ({ ...x, jellyfin: l })); }, []);
   const embyLight = useCallback((l: Light) => { setLights((x) => ({ ...x, emby: l === 'off' ? undefined : l })); setLibs((x) => ({ ...x, emby: l })); }, []);
+  const plexLight = useCallback((l: Light) => { setLights((x) => ({ ...x, plex: l === 'off' ? undefined : l })); setLibs((x) => ({ ...x, plex: l })); }, []);
   const folderLight = useCallback((l: Light) => { setLights((x) => ({ ...x, folder: l === 'off' ? undefined : l })); setLibs((x) => ({ ...x, folder: l })); }, []);
   const orderLight = useCallback((l: Light) => { setLights((x) => ({ ...x, order: l === 'off' ? undefined : l })); setLibs((x) => ({ ...x, order: l })); }, []);
   const sourceLight = useCallback((l: Light) => setLights((x) => ({ ...x, sources: l })), []);
@@ -112,6 +113,7 @@ export function Account({ account, build, startScanning, onChanged, onLogout }: 
     navidrome: <LibraryServerCard kind="navidrome" onLight={navidromeLight} />,
     jellyfin: <LibraryServerCard kind="jellyfin" onLight={jellyfinLight} />,
     emby: <LibraryServerCard kind="emby" onLight={embyLight} />,
+    plex: <LibraryServerCard kind="plex" onLight={plexLight} />,
     folder: <FolderCard onLight={folderLight} />,
     order: <LibraryOrderCard onLight={orderLight} />,
     lists: <ListsSettings />,

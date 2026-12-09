@@ -1,5 +1,5 @@
 // Package mediasrv links the music servers that can provide the library besides 飞牛音乐:
-// Navidrome (through the Subsonic API), Jellyfin and Emby. Each keeps one account, and never
+// Navidrome (through the Subsonic API), Jellyfin, Emby and Plex. Each keeps one account, and never
 // its password: Navidrome a token made from it, Jellyfin and Emby the access token they hand
 // out at sign-in. The account file lives in the private directory, readable by this program only.
 package mediasrv
@@ -28,7 +28,8 @@ type Account struct {
 	Salt          string `json:"salt,omitempty"`    // Navidrome
 	Token         string `json:"token"`
 	Key           bool   `json:"key,omitempty"`       // Jellyfin, Emby: Token is an API key made in the console
-	DeviceID      string `json:"device_id,omitempty"` // Jellyfin, Emby: how they know this program
+	DeviceID      string `json:"device_id,omitempty"` // Jellyfin, Emby, Plex: how they know this program
+	MachineID     string `json:"machine_id,omitempty"` // Plex: the server's own ID, for playlist entries
 	ServerName    string `json:"server_name,omitempty"`
 	ServerVersion string `json:"server_version,omitempty"`
 	LinkedMS      int64  `json:"linked_ms"`

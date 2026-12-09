@@ -488,7 +488,7 @@ function Front({ devices, navigate }: { devices: Device[]; navigate: Nav }) {
             {shelf && <button className="pill" disabled={drawing} onClick={redraw}>{drawing ? <span className="spinner spinner-tiny" /> : <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M15.5 9a6.5 6.5 0 1 1-2-4.7M15.5 1.5v4h-4" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>}换一批</button>}
   </>;
 
-  // 曲库的来源，按先后：飞牛音乐、Navidrome、Jellyfin、Emby、音乐文件夹，可以同时开几个。
+  // 曲库的来源，按先后：飞牛音乐、Navidrome、Jellyfin、Emby、Plex、音乐文件夹，可以同时开几个。
   const names = (fn.use?.order ?? []).map((k) => k === 'files' ? '音乐文件夹' : fn.use!.servers.find((x) => x.kind === k)?.name ?? k);
   const from = names.length ? names.join('、') : fn.use ? undefined : fn.feiniu.linked ? '飞牛音乐' : undefined;
   const syncing = names.filter((x) => x !== '音乐文件夹');
@@ -510,7 +510,7 @@ function Front({ devices, navigate }: { devices: Device[]; navigate: Nav }) {
         </Notice>
       ) : !from && !running && lib.tracks === 0 && (
         <Notice tone="warn" title="曲库还是空的">
-          <p>连接飞牛音乐、Navidrome、Jellyfin 或 Emby，或者把音乐文件夹只读挂载到容器的 /music。</p>
+          <p>连接飞牛音乐、Navidrome、Jellyfin、Emby 或 Plex，或者把音乐文件夹只读挂载到容器的 /music。</p>
           <div className="notice-actions"><button className="btn btn-small" onClick={() => navigate({ page: 'account' })}>去设置</button></div>
         </Notice>
       )}

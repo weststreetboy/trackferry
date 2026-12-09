@@ -5,7 +5,7 @@ import { here, hereRates, useHere } from '../here';
 import { NotesIcon, openSetting, Setting } from './Setting';
 import { SourceIcon } from './SourceIcon';
 
-/** 谁能把歌转小：有 ffmpeg 都能；没有时只有曲库服务器（飞牛、Navidrome、Jellyfin、Emby）能转自己的歌；都没有就只能放原文件。 */
+/** 谁能把歌转小：有 ffmpeg 都能；没有时只有曲库服务器（飞牛、Navidrome、Jellyfin、Emby、Plex）能转自己的歌；都没有就只能放原文件。 */
 type Conv = 'all' | 'servers' | 'none';
 
 /**

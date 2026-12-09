@@ -17,7 +17,10 @@ const PRESET: Record<MediaKind, { name: string; port: number; token: string; key
     key: '在 Jellyfin 控制台 → 高级 → API 密钥里新建一把，名字写 TrackFerry 好认。密钥只存在这台机器上，不用了就在那里撤销；断开连接不会撤销它。' },
   emby: { name: 'Emby', port: 8096, token: '密码只用来换 Emby 发的访问令牌，不保存；在 Emby 控制台的「设备」里能看到并随时撤销。',
     key: '在 Emby 控制台 → 高级 → API 密钥里新建一把，名字写 TrackFerry 好认。密钥只存在这台机器上，不用了就在那里撤销；断开连接不会撤销它。' },
+  plex: { name: 'Plex', port: 32400, token: '密码只用来向 plex.tv 换一个令牌，不保存；换到的令牌可以在 Plex 网页的「设置 → 设备」里撤销。',
+    key: '在 Plex 网页里随手打开一首歌，F12 → Network，找任意一条请求的网址，末尾的 X-Plex-Token 就是令牌。令牌只存在这台机器上，不用了在 Plex 里撤销。' },
 };
+
 
 const stepName: Record<MediaStep, string> = { address: '地址', connect: '连接', signin: '登录', library: '曲库' };
 const order: MediaStep[] = ['address', 'connect', 'signin', 'library'];
@@ -32,7 +35,7 @@ const fix = (kind: MediaKind): Partial<Record<MediaStep, string>> => ({
 
 type Probe = { state: 'idle' } | { state: 'asking' } | { state: 'done'; report: MediaReport; shown: number };
 
-/** Navidrome, Jellyfin or Emby as the library: on a par with 飞牛音乐, one card each. */
+/** Navidrome, Jellyfin, Emby or Plex as the library: on a par with 飞牛音乐, one card each. */
 export function LibraryServerCard({ kind, onLight }: { kind: MediaKind; onLight: (l: Light) => void }) {
   const p = PRESET[kind];
   const [view, setView] = useState<MediaView | null>(null);

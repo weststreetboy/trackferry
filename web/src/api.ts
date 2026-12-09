@@ -133,7 +133,7 @@ export interface Device {
   mp3: boolean;
   /** ffmpeg is there, so mp3 can be turned on. */
   can_mp3: boolean;
-  /** A library server (飞牛音乐, Navidrome, Jellyfin, Emby) is linked: it converts its own songs, ffmpeg or not. */
+  /** A library server (飞牛音乐, Navidrome, Jellyfin, Emby, Plex) is linked: it converts its own songs, ffmpeg or not. */
   server_mp3: boolean;
   /** What this model's firmware does differently. */
   notes: { kind: string; text: string }[];
@@ -314,14 +314,14 @@ export interface Feiniu {
 }
 /** 曲库的两个来源各自的开关，存在服务器上。 */
 export interface LibrarySources {
-  /** 开着的服务器里排在最前的那个（飞牛音乐、Navidrome、Jellyfin、Emby 之一），没有就是空。 */
+  /** 开着的服务器里排在最前的那个（飞牛音乐、Navidrome、Jellyfin、Emby、Plex 之一），没有就是空。 */
   server?: LibraryKind;
   /** 开着的来源，排在前面的优先：同一首歌几处都有时显示、先放它的那份。'files' 是音乐文件夹。 */
   order: (LibraryKind | 'files')[];
   servers: { kind: LibraryKind; name: string; linked: boolean; on: boolean }[];
   feiniu: boolean; folder: boolean; linked: boolean; folder_allowed: boolean; folder_why?: 'packaged' | 'not_docker' | 'missing';
 }
-export type LibraryKind = 'feiniu' | 'navidrome' | 'jellyfin' | 'emby';
+export type LibraryKind = 'feiniu' | 'navidrome' | 'jellyfin' | 'emby' | 'plex';
 /** 除飞牛音乐外能当曲库的服务器。 */
 export type MediaKind = Exclude<LibraryKind, 'feiniu'>;
 export interface MediaView { kind: MediaKind; name: string; linked: boolean; ready: boolean; url?: string; user?: string; key?: boolean; server_name?: string; server_version?: string; linked_ms?: number; error?: string }

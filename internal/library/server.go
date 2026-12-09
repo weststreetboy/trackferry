@@ -29,13 +29,13 @@ type RecentScanner interface {
 	RecentRows(ctx context.Context, title string, limit int) ([]Row, error)
 }
 
-// Server is a music server the library can mirror: 飞牛音乐, Navidrome, Jellyfin or Emby. One
+// Server is a music server the library can mirror: 飞牛音乐, Navidrome, Jellyfin, Emby or Plex. One
 // of them at a time provides the library (or the music folder does). Its songs are indexed
 // with Path = Prefix() + their ID on the server, and GUID = that ID.
 type Server interface {
-	Kind() string   // feiniu | navidrome | jellyfin | emby
+	Kind() string   // feiniu | navidrome | jellyfin | emby | plex
 	Name() string   // how the page and the log call it
-	Prefix() string // "fn:", "nd:", "jf:", "em:"
+	Prefix() string // "fn:", "nd:", "jf:", "em:", "px:"
 	Linked() bool   // an account is linked
 	Ready() bool    // linked and answering
 	// Rows reads one page of the server's songs (page counts from 1). total < 0: the server
@@ -88,6 +88,7 @@ const (
 	KindNavidrome = "navidrome"
 	KindJellyfin  = "jellyfin"
 	KindEmby      = "emby"
+	KindPlex      = "plex"
 )
 
 // ServerOf finds the server a path or cover ID belongs to, by its prefix.

@@ -18,6 +18,7 @@ import airsonic from '../assets/servers/airsonic.svg';
 import funkwhale from '../assets/servers/funkwhale.svg';
 import subsonic from '../assets/servers/subsonic.png';
 import jellyfin from '../assets/servers/jellyfin.svg';
+import plex from '../assets/servers/plex.svg';
 import emby from '../assets/servers/emby.svg';
 import { badgeOf, brandOf, resolveOrigin } from '../route';
 import { useServersNamed } from '../servers-said';
@@ -68,7 +69,7 @@ const tiles: Record<string, TileSpec> = {
   },
 };
 
-const brandLogo: Record<string, string> = { navidrome, gonic, airsonic, 'airsonic-advanced': airsonic, funkwhale, subsonic, jellyfin, emby };
+const brandLogo: Record<string, string> = { navidrome, gonic, airsonic, 'airsonic-advanced': airsonic, funkwhale, subsonic, jellyfin, emby, plex };
 export const logoOf = (brand?: string) => brandLogo[brand?.toLowerCase() ?? ''] ?? subsonic;
 
 /** 某台服务器的徽标：用户换过的角标图优先，否则是服务器软件的徽标。 */
