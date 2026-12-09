@@ -281,6 +281,8 @@ func (p *Plex) verify(ctx context.Context, s *steps, a *Account) error {
 		switch {
 		case errors.As(err, &se) && (se == http.StatusUnauthorized || se == http.StatusForbidden):
 			s.fail(StepSignIn, ErrKey)
+		case errors.As(err, &se) && se == http.StatusServiceUnavailable:
+			s.fail(StepConnect, errors.New("Plex 还在启动，等它返回 200 再连"))
 		case errors.As(err, &se):
 			s.fail(StepConnect, errors.New("这个地址回答的不是 Plex"))
 		default:
